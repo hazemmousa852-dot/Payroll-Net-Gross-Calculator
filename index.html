@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="حاسبة راتب RisEdge 2026 — اعرف صافي راتبك الحقيقي في ثوانٍ بعد خصم التأمينات والضرائب وفق القانون المصري.">
-    <title>RisEdge — حاسبة الراتب 2026</title>
+    <meta name="description" content="حاسبة راتب RisEdge 2026 و2027 — اعرف صافي راتبك الحقيقي في ثوانٍ بعد خصم التأمينات والضرائب وفق القانون المصري.">
+    <title>RisEdge — حاسبة الراتب 2026 / 2027</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/arabic-reshaper@1.1.0/index.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bidi-js@1.0.3/dist/bidi.js"></script>
@@ -1155,6 +1155,13 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
         }
         .usp .chip.gold { background: linear-gradient(135deg, var(--gold), #f39c12); }
 
+        /* مبدّل سنة الحساب */
+        .year-switch { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 14px auto 0; max-width: 860px; padding: 0 16px; }
+        .year-switch .year-label { font-size: 12.5px; font-weight: 800; color: var(--brand); }
+        .year-switch .year-btn { flex: 0 0 auto; padding: 7px 18px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--brand); font-size: 13px; }
+        .year-switch .year-btn[aria-pressed="true"] { background: linear-gradient(135deg, var(--brand), var(--brand-light)); color: #fff; border-color: transparent; }
+        .year-switch .year-hint { font-size: 12px; color: var(--muted); font-weight: 700; }
+
         /* ===== التبويبات ===== */
         .content { padding: 26px 28px 32px; }
 
@@ -1518,7 +1525,7 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
 <script src="payroll-rules.js"></script>
 <link rel="stylesheet" href="./tool-identity.css?v=20261031" data-hm-ui-style>
 </head>
-<body data-hm-ui="payroll"><p role="note" style="padding:10px;text-align:center;font-size:13px">نموذج القطاع الخاص لشهر كامل بقواعد 2026. الحساب السنوي يفترض ثبات الأجر؛ تغير الأجر أو مدة الخدمة أو فروع التأمين يتطلب تسوية مستقلة. راجع سند غير الخاضع قبل الاعتماد.</p>
+<body data-hm-ui="payroll"><p role="note" style="padding:10px;text-align:center;font-size:13px">نموذج القطاع الخاص لشهر كامل بقواعد <span id="noteYear">2026</span>. الحساب السنوي يفترض ثبات الأجر؛ تغير الأجر أو مدة الخدمة أو فروع التأمين يتطلب تسوية مستقلة. راجع سند غير الخاضع قبل الاعتماد.</p>
 
     <nav class="section-nav" aria-label="أقسام الحاسبة">
         <button class="tab active" onclick="switchSection('inquiry', this)">⚡ الاستعلام الفردي</button>
@@ -1529,14 +1536,21 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
         <img class="logo-chip hm-tool-logo hm-tool-logo--hero" src="https://hazemmousa852-dot.github.io/marjaak-alqanuni/brand/logo-512.png" alt="شعار حازم موسى" width="64" height="64" decoding="async">
         <div class="brand-name">اعرف راتبك <span>الحقيقي</span> في ثوانٍ</div>
         <div class="main-title">
-            حاسبة الراتب المعتمدة على القانون المصري 2026 — احسب صافي راتبك بعد التأمينات والضرائب، أو اعرف الإجمالي المطلوب لصافي معين، بكل تفاصيل الأساسي والبدلات والعمولات.
+            حاسبة الراتب المعتمدة على القانون المصري <span id="hdrYear">2026</span> — احسب صافي راتبك بعد التأمينات والضرائب، أو اعرف الإجمالي المطلوب لصافي معين، بكل تفاصيل الأساسي والبدلات والعمولات.
         </div>
     </div>
 
     <div class="usps">
-        <div class="usp"><span class="chip">✓</span> محدّثة بضوابط 2026 الرسمية</div>
+        <div class="usp"><span class="chip">✓</span> محدّثة بضوابط <span id="uspYear">2026</span> الرسمية</div>
         <div class="usp"><span class="chip gold">§</span> وفق قانون 91/2005 وقانون 148/2019</div>
         <div class="usp"><span class="chip">✓</span> من الإجمالي للصافي والعكس</div>
+    </div>
+
+    <div class="year-switch" role="group" aria-label="سنة الحساب">
+        <span class="year-label">سنة الحساب</span>
+        <button type="button" class="tab year-btn" data-year="2026" aria-pressed="false" onclick="setYear(2026)">2026</button>
+        <button type="button" class="tab year-btn" data-year="2027" aria-pressed="true" onclick="setYear(2027)">2027</button>
+        <span class="year-hint" id="yearHint"></span>
     </div>
 
     <div class="content" id="secInquiry">
@@ -1597,11 +1611,11 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
                 <div class="res-group">
                     <div class="res-group-title">الخصومات الشهرية</div>
                     <div class="res-row hl"><span>التأمينات الاجتماعية (حصة العامل حسب الحالة)</span> <span id="outIns">0</span></div>
-                    <div class="ins-sub"><span>— الشيخوخة والعجز والوفاة 9% (م19)</span> <span id="outInsOldAge">0</span></div>
-                    <div class="ins-sub"><span>— المكافأة 1% (م36)</span> <span id="outInsBonus">0</span></div>
-                    <div class="ins-sub"><span>— المرض 1% (م70)</span> <span id="outInsSick">0</span></div>
+                    <div class="ins-sub"><span id="lblInsOldAge">— الشيخوخة والعجز والوفاة 9% (م19)</span> <span id="outInsOldAge">0</span></div>
+                    <div class="ins-sub"><span id="lblInsBonus">— المكافأة 1% (م36)</span> <span id="outInsBonus">0</span></div>
+                    <div class="ins-sub"><span id="lblInsSick">— المرض 1% (م70)</span> <span id="outInsSick">0</span></div>
                     <div class="ins-sub"><span>يُحسب على الأجر التأميني حتى السقف</span> <span id="outInsCap" class="pct">0</span></div>
-                    <div class="res-row hl"><span>إجمالي الربط التأميني الشهري (العامل + صاحب العمل) 29.75%</span> <span id="outInsTotal" class="total-ins">0</span></div>
+                    <div class="res-row hl"><span id="lblInsTotal">إجمالي الربط التأميني الشهري (العامل + صاحب العمل) 29.75%</span> <span id="outInsTotal" class="total-ins">0</span></div>
                     <div class="res-row hl"><span>ضريبة كسب العمل</span> <span id="outTax">0</span></div>
                     <div class="res-row hl"><span>صندوق تكريم الشهداء (0.05% من الإجمالي)</span> <span id="outMartyrsFund">0</span></div>
                     <div class="res-row"><span>إجمالي الخصومات</span> <span id="outDed">0</span></div>
@@ -1613,7 +1627,7 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
                 </div>
                 <div class="res-group">
                     <div class="res-group-title">تكلفة الشركة على الموظف</div>
-                    <div class="res-row"><span>حصة صاحب العمل من التأمينات (18.75% حتى السقف)</span> <span id="outEmployer">0</span></div>
+                    <div class="res-row"><span id="lblEmployer">حصة صاحب العمل من التأمينات (18.75% حتى السقف)</span> <span id="outEmployer">0</span></div>
                     <div class="res-row"><span>إجمالي تكلفة الشركة السنوية تقريباً</span> <span id="outTotalCost">0</span></div>
                 </div>
             </div>
@@ -1626,12 +1640,13 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
             <div id="sheetStatus" style="display:none; text-align:center; font-size:13px; margin:8px 24px 0;"></div>
 
             <div class="assumptions">
-                <b>افتراضات الحساب (قانون 91/2005 بعد القانون 7/2024، وقانون 10/2018 م35، وقانون التأمينات 148/2019 — يناير 2026):</b>
+                <b>افتراضات الحساب (قانون 91/2005 بعد القانون 7/2024، وقانون 10/2018 م35، وقانون التأمينات 148/2019 — يناير <span id="asmYearNote">2026</span>):</b>
                 <table>
                     <tr><td>الإعفاء الشخصي السنوي (يُصبح 30,000 لذوي الإعاقة)</td><td id="asmExemption">20,000 ج.م</td></tr>
                     <tr><td>نسبة التأمينات (حصة العامل)</td><td id="asmInsRate">11%</td></tr>
                     <tr><td>سقف أجر الاشتراك التأميني</td><td id="asmInsCap">16,700 ج.م</td></tr>
                     <tr><td>الحد الأدنى لأجر الاشتراك التأميني</td><td id="asmInsFloor">2,700 ج.م</td></tr>
+                    <tr><td>سند أرقام التأمينات</td><td id="asmInsSource">قانون التأمينات 148/2019 (م19) ولائحته التنفيذية (م53 و57) — رسالة الهيئة القومية للتأمين الاجتماعي بتاريخ 29/11/2026 لأرقام 2027</td></tr>
                     <tr><td>صندوق تكريم الشهداء — 0.05% من إجمالي الراتب بما فيه البدلات (م8 قانون 16/2018 المعدلة بقانون 4/2021)</td><td id="asmMartyrsFund">0.05%</td></tr>
                     <tr><td>الشرائح الأساسية — تُستبعد الشرائح الأدنى عند تجاوز حدود الدخل بالقانون 7/2024</td><td>الشرائح الأساسية حتى 600 ألف: 0% / 10% / 15% / 20% / 22.5% / 25%؛ ثم سحب الشرائح عند 600 و700 و800 و900 ألف و1.2 مليون، وأعلى سعر 27.5%. التقريب السنوي لأسفل لأقرب 10 جنيهات.</td></tr>
                 </table>
@@ -1644,7 +1659,7 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
 <div class="container">
     <div class="header">
         <img src="data:image/jpeg;base64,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" alt="RisEdge">
-        <h1>معالج الرواتب الجماعي — RisEdge 2026</h1>
+        <h1>معالج الرواتب الجماعي — RisEdge <span id="bulkYear">2026</span></h1>
         <p>ارفع ملف Excel يحتوي أكواد الموظفين وأسماءهم ومرتبهم، اختر طريقة المعالجة، واحصل على النتائج كاملة (التأمينات والضريبة والصافي أو الإجمالي) وتصديرها في نفس ملف الإكسيل.</p>
         <div class="hero-bg">RisEdge</div>
     </div>
@@ -1702,7 +1717,7 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
                 </div>
                 <p class="muted" style="margin-top:10px;">
                     ملاحظة: التصدير يعيد بناء الملف بنفس ترتيب الأعمدة الأصلية ويضيف أعمدة النتائج في النهاية — يُحفظ بنفس اسم الملف المرفوع مع إضافة "النتائج".
-                    الحسابات وفق قانون 91/2005 (تعديلات 7/2024)، قانون 148/2019 للتأمينات، وقانون 10/2018 م35 — معايير يناير 2026.
+                    الحسابات وفق قانون 91/2005 (تعديلات 7/2024)، قانون 148/2019 للتأمينات، وقانون 10/2018 م35 — معايير يناير <span id="bulkNoteYear">2026</span>.
                 </p>
             </div>
         </div>
@@ -1728,12 +1743,13 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
     const LEGAL = {
     // م8 قانون 16/2018 المعدلة بقانون 4/2021: خمسة من عشرة آلاف.
     martyrsFundRate: 0.0005,
+        /* قيم التأمينات تُملأ من جدول السنوات YEARS في payroll-rules.js عبر applyYear():
+           2026 حتى 31/12/2026، و2027 من 1/1/2027 (رسالة الهيئة 29/11/2026). */
         insuranceRate: {
-            employee: 0.11,   // حصة العامل: 11% (بدل فوق سن المعاش)
+            employee: 0.11,   // حصة العامل (بدل فوق سن المعاش)
             pensioner: 0.01,  // حصة العامل فوق سن المعاش: تأمين صحي مبسط 1%
-            /* حصة صاحب العمل: 18.75% من الأجر التأميني (معاشات 14.75% + صحي 2.25%
-               + إضافي 1.75%)، حتى السقف الأعلى 16,700 ج.م. */
-            employer: 0.1875
+            employer: 0.1875, // حصة صاحب العمل من الأجر التأميني حتى السقف
+            oldAge: 0.09, bonus: 0.01, sickness: 0.01
         },
         insuranceCap: 16700,  // الحد الأقصى لأجر الاشتراك التأميني (يناير 2026)
         insuranceFloor: 2700, // الحد الأدنى لأجر الاشتراك التأميني (يناير 2026)
@@ -1756,6 +1772,54 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
             { limit: Infinity, rate: 0.275 }
         ]
     };
+
+    /* ===== سنة الحساب: 2026 حتى 31/12/2026، و2027 من 1/1/2027 ===== */
+    const DEFAULT_YEAR = 2027;
+    let calcYear = DEFAULT_YEAR;
+    const YEAR_VALIDITY = { 2026: 'سارية حتى 31/12/2026', 2027: 'سارية من 1/1/2027' };
+
+    function pct(v) { return (Math.round(v * 10000) / 100) + '%'; }
+    function money(v) { return v.toLocaleString('en-US') + ' ج.م'; }
+
+    function applyYear(y, refresh) {
+        const T = ((window.PayrollRules && window.PayrollRules.YEARS) || {})[y];
+        if (!T) return;
+        calcYear = y;
+        window.calcYear = y;
+        LEGAL.insuranceFloor = T.floor;
+        LEGAL.insuranceCap = T.cap;
+        LEGAL.insuranceRate.employee = T.employee;
+        LEGAL.insuranceRate.employer = T.employer;
+        LEGAL.insuranceRate.pensioner = T.pensioner;
+        LEGAL.insuranceRate.oldAge = T.oldAge;
+        LEGAL.insuranceRate.bonus = T.bonus;
+        LEGAL.insuranceRate.sickness = T.sickness;
+
+        const set = function (id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        set('uspYear', y); set('hdrYear', y); set('noteYear', y);
+        set('asmYearNote', y); set('bulkYear', y); set('bulkNoteYear', y);
+        set('lblInsOldAge', '— الشيخوخة والعجز والوفاة ' + pct(T.oldAge) + ' (م19)');
+        set('lblInsBonus', '— المكافأة ' + pct(T.bonus) + ' (م36)');
+        set('lblInsSick', '— المرض ' + pct(T.sickness) + ' (م70)');
+        set('lblInsTotal', 'إجمالي الربط التأميني الشهري (العامل + صاحب العمل) ' + pct(T.employee + T.employer));
+        set('lblEmployer', 'حصة صاحب العمل من التأمينات (' + pct(T.employer) + ' حتى السقف)');
+        set('asmInsRate', pct(T.employee));
+        set('asmInsCap', money(T.cap));
+        set('asmInsFloor', money(T.floor));
+        set('yearHint', y + ': حد أدنى ' + money(T.floor) + ' — أقصى ' + money(T.cap) +
+            ' — العامل ' + pct(T.employee) + ' — صاحب العمل ' + pct(T.employer) +
+            ' · ' + (YEAR_VALIDITY[y] || ''));
+        document.title = 'RisEdge — حاسبة الراتب ' + y;
+        document.querySelectorAll('.year-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(Number(b.dataset.year) === y));
+        });
+        if (refresh) {
+            const box = document.getElementById('results');
+            if (box && box.style.display === 'block') calculate();
+            if (typeof window.bulkRecalc === 'function') window.bulkRecalc();
+        }
+    }
+    function setYear(y) { applyYear(y, true); }
 
     let mode = 'G2N';
 
@@ -1857,7 +1921,7 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
         document.getElementById('outTotalCost').innerText = fmt((res.gross + res.employerIns) * 12);
         document.getElementById('asmExemption').innerText = fmt(res.exemption);
         document.getElementById('outNonTax').innerText = fmt(res.gross - res.wage);
-        document.getElementById('asmInsRate').innerText = (flags.isPensioner ? 1 : 11) + '%';
+        document.getElementById('asmInsRate').innerText = pct(flags.isPensioner ? LEGAL.insuranceRate.pensioner : LEGAL.insuranceRate.employee);
         var __exp = document.getElementById('exportRow'); __exp.style.display = 'flex'; __exp.style.animation='none'; void __exp.offsetWidth; __exp.style.animation='resFadeIn .5s cubic-bezier(.4,0,.2,1) both';
         window.__lastResult = { res, mode };
 
@@ -2017,7 +2081,7 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
 
         /* ======= بيانات الإدخال ======= */
         const f = v => fmt(v);
-        const insRate = flags.isPensioner ? '1% (فوق سن المعاش)' : '11%';
+        const insRate = flags.isPensioner ? pct(LEGAL.insuranceRate.pensioner) + ' (فوق سن المعاش)' : pct(LEGAL.insuranceRate.employee);
         const modeName = mode === 'G2N' ? 'من الإجمالي إلى الصافي' : 'من الصافي إلى الإجمالي';
 
         section('بيانات الإدخال');
@@ -2034,17 +2098,17 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
         row('الأجر الخاضع للتأمين والضريبة (الإجمالي)', f(res.wage));
         row('البدلات غير الخاضعة', f(res.nonTaxable));
         row('الإجمالي الشهري', f(res.gross));
-        row('وعاء التأمينات (مسقوف عند 16,700 ج.م)', f(res.insDetail.base));
+        row('وعاء التأمينات (مسقوف عند ' + money(LEGAL.insuranceCap) + ')', f(res.insDetail.base));
         row('القاعدة الخاضعة للضريبة سنوياً', f(Math.max(0, (res.wage - res.insurance) * 12)));
         Y += 6;
 
         /* ======= الخصومات الشهرية ======= */
         section('الخصومات الشهرية');
         row('التأمينات الاجتماعية — حصة العامل حسب الحالة', f(res.insurance), { hl: true });
-        row('— الشيخوخة والعجز والوفاة 9% (المادة 19)', f(res.insDetail.oldAge), { small: true });
-        row('— المكافأة 1% (المادة 36)', f(res.insDetail.bonus), { small: true });
-        row('— المرض 1% (المادة 70)', f(res.insDetail.sickness), { small: true });
-        row('إجمالي الربط التأميني الشهري (العامل + صاحب العمل 29.75%)', f(res.insDetail.total + res.employerIns), { hl: true });
+        row('— الشيخوخة والعجز والوفاة ' + pct(LEGAL.insuranceRate.oldAge) + ' (المادة 19)', f(res.insDetail.oldAge), { small: true });
+        row('— المكافأة ' + pct(LEGAL.insuranceRate.bonus) + ' (المادة 36)', f(res.insDetail.bonus), { small: true });
+        row('— المرض ' + pct(LEGAL.insuranceRate.sickness) + ' (المادة 70)', f(res.insDetail.sickness), { small: true });
+        row('إجمالي الربط التأميني الشهري (العامل + صاحب العمل ' + pct(LEGAL.insuranceRate.employee + LEGAL.insuranceRate.employer) + ')', f(res.insDetail.total + res.employerIns), { hl: true });
         row('ضريبة كسب العمل (الشهرية)', f(res.mTax), { hl: true });
         row('صندوق تكريم الشهداء (0.05% من إجمالي الراتب)', f(res.martyrsFund));
         row('إجمالي الخصومات', f(res.insurance + res.mTax + res.martyrsFund), { bold: true });
@@ -2055,15 +2119,16 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
         row('صافي الراتب الشهري', f(res.net), { hl: true });
         row('صافي الراتب السنوي', f(res.net * 12));
         row('الضريبة السنوية', f(res.tax));
-        row('حصة صاحب العمل من التأمينات (18.75% حتى السقف)', f(res.employerIns));
+        row('حصة صاحب العمل من التأمينات (' + pct(LEGAL.insuranceRate.employer) + ' حتى السقف)', f(res.employerIns));
         row('إجمالي تكلفة الشركة السنوية (تقريباً)', f((res.gross + res.employerIns) * 12));
         Y += 6;
 
         /* ======= افتراضات الحساب ======= */
         section('افتراضات الحساب');
         row('الإعفاء الشخصي السنوي (30,000 لذوي الإعاقة)', f(res.exemption));
+        row('سنة الحساب', String(calcYear));
         row('نسبة التأمينات (حصة العامل)', insRate);
-        row('سقف / حد أدنى أجر الاشتراك', '16,700 / 2,700 ج.م');
+        row('سقف / حد أدنى أجر الاشتراك', money(LEGAL.insuranceCap) + ' / ' + money(LEGAL.insuranceFloor));
         row('الشرائح الضريبية السنوية', 'الشرائح الأساسية حتى 600 ألف: 0% / 10% / 15% / 20% / 22.5% / 25%؛ ثم سحب الشرائح عند 600 و700 و800 و900 ألف و1.2 مليون، وأعلى سعر 27.5%. التقريب السنوي لأسفل لأقرب 10 جنيهات.', { small: true });
         Y += 8;
 
@@ -2072,7 +2137,7 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
         footerLine();
         doc.setFontSize(8); doc.setFont('Vazir', 'normal'); doc.setTextColor(C.muted);
         Y = 812;
-        doc.text(ar('وفق القانون المصري: 91/2005 (بعد القانون 7/2024) | 10/2018 م35 | التأمينات 148/2019 — معايير يناير 2026'), RX, Y, { align: 'right' });
+        doc.text(ar('وفق القانون المصري: 91/2005 (بعد القانون 7/2024) | 10/2018 م35 | التأمينات 148/2019 — معايير يناير ' + calcYear), RX, Y, { align: 'right' });
         Y += 12;
         doc.text(ar('تصميم RisEdge للاستشارات والتدريب — 2026. هذا التقرير تقدير لأغراض التخطيط وليس مستنداً رسمياً.'), RX, Y, { align: 'right' });
 
@@ -2093,14 +2158,14 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
             ['Payroll Components', '', '', ''],
             ['Taxable gross wage (Gross)', res.wage, '', ''],
             ['Non-taxable allowances', res.nonTaxable, '', ''],
-            ['Insurance base (capped at 16,700)', res.insDetail.base, '', ''],
+            ['Insurance base (capped at ' + LEGAL.insuranceCap.toLocaleString('en-US') + ')', res.insDetail.base, '', ''],
             [],
             ['Monthly Deductions', '', '', ''],
-            ['Social insurance — employee share (11%)', res.insurance, '', ''],
-            ['  Old age, invalidity & death 9% (Art.19)', res.insDetail.oldAge, '', ''],
-            ['  Bonus 1% (Art.36)', res.insDetail.bonus, '', ''],
-            ['  Sickness 1% (Art.70)', res.insDetail.sickness, '', ''],
-            ['Total monthly insurance link (employee + employer, 29.75%)', res.insDetail.total + res.employerIns, '', ''],
+            ['Social insurance — employee share (' + pct(LEGAL.insuranceRate.employee) + ')', res.insurance, '', ''],
+            ['  Old age, invalidity & death ' + pct(LEGAL.insuranceRate.oldAge) + ' (Art.19)', res.insDetail.oldAge, '', ''],
+            ['  Bonus ' + pct(LEGAL.insuranceRate.bonus) + ' (Art.36)', res.insDetail.bonus, '', ''],
+            ['  Sickness ' + pct(LEGAL.insuranceRate.sickness) + ' (Art.70)', res.insDetail.sickness, '', ''],
+            ['Total monthly insurance link (employee + employer, ' + pct(LEGAL.insuranceRate.employee + LEGAL.insuranceRate.employer) + ')', res.insDetail.total + res.employerIns, '', ''],
             ['Income tax (monthly)', res.mTax, '', ''],
             ["Martyrs' Fund (0.05% of gross salary)", res.martyrsFund, '', ''],
             ['Total monthly deductions', res.insurance + res.mTax + res.martyrsFund, '', ''],
@@ -2110,13 +2175,13 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
             ['Net annual', res.net * 12, '', ''],
             ['Annual income tax', res.tax, '', ''],
             ['Gross salary (monthly)', res.gross, '', ''],
-            ['Employer insurance share (18.75%, capped)', res.employerIns, '', ''],
+            ['Employer insurance share (' + pct(LEGAL.insuranceRate.employer) + ', capped)', res.employerIns, '', ''],
             ['Total annual company cost (approx.)', (res.gross + res.employerIns) * 12, '', ''],
             [],
             ['Assumptions', '', '', ''],
             ['Personal exemption (annual)', res.exemption, '', ''],
-            ['Employee insurance rate', readFlags().isPensioner ? '1%' : '11%', '', ''],
-            ['Insurance cap / floor', 16700, '', ''],
+            ['Employee insurance rate', readFlags().isPensioner ? pct(LEGAL.insuranceRate.pensioner) : pct(LEGAL.insuranceRate.employee), '', ''],
+            ['Insurance cap / floor', LEGAL.insuranceCap + ' / ' + LEGAL.insuranceFloor, '', ''],
             ['Tax brackets: 0% up to 40k / 10% up to 55k / 15% up to 70k / 20% up to 200k / 22.5% up to 400k / 25% up to 1.2M / 27.5% above', '', '', '']
         ];
 
@@ -2204,6 +2269,9 @@ window.__VBOLD = 'AAEAAAAPAIAAAwBwR0RFRqgcpLkAAW4MAAABqkdQT1PQlk4oAAFvuAAAVJJHU1
     }
     function num(v) { return Math.round((v || 0) * 100) / 100; }
 
+    // تطبيق سنة الحساب الافتراضية عند التحميل
+    applyYear(DEFAULT_YEAR, false);
+
     // إعادة الحساب تلقائياً عند تغيير المدخلات
     document.addEventListener('change', () => { if (document.getElementById('results').style.display === 'block') calculate(); });
     document.addEventListener('input', (e) => { if (e.target.type === 'number' && document.getElementById('results').style.display === 'block') calculate(); });
@@ -2224,11 +2292,11 @@ function switchSection(sec, btn) {
 </script>
 <script>
 (function(){
-/* ============ الثوابت القانونية (نفس حاسبة RisEdge 2026) ============ */
+/* ============ الثوابت القانونية (نفس حاسبة RisEdge، حسب سنة الحساب) ============ */
 const LEGAL = {
     // م8 قانون 16/2018 المعدلة بقانون 4/2021: خمسة من عشرة آلاف.
     martyrsFundRate: 0.0005,
-    insuranceRate: { employee: 0.11, pensioner: 0.01, employer: 0.1875 },
+    insuranceRate: { employee: 0.11, pensioner: 0.01, employer: 0.1875, oldAge: 0.09, bonus: 0.01, sickness: 0.01 },
     insuranceCap: 16700, insuranceFloor: 2700,
     personalExemption: 20000, disabilityExemptionMultiplier: 1.5,
     brackets: [
@@ -2385,7 +2453,7 @@ function renderTable() {
         '<th>المرتب المرفوع</th>' +
         '<th>طريقة المعالجة</th>' +
         '<th>الأجر التأميني</th>' +
-        '<th>التأمينات 11%</th>' +
+        '<th>التأمينات ' + pct(LEGAL.insuranceRate.employee) + '</th>' +
         '<th>الضريبة الشهرية</th>' +
         '<th>صندوق تكريم الشهداء 0.05%</th>' +
         '<th>إجمالي الخصومات</th>' +
@@ -2413,14 +2481,29 @@ function renderTable() {
 
 /* مساعدات لحساب أساس وجمالي الربط التأميني */
 let batchFlags = { isPensioner: false };
+
+/* يتبع سنة الحساب المختارة أعلى الصفحة */
+function pct(v) { return (Math.round(v * 10000) / 100) + '%'; }
+function syncYear() {
+    const T = ((window.PayrollRules && window.PayrollRules.YEARS) || {})[window.calcYear];
+    if (!T) return;
+    LEGAL.insuranceFloor = T.floor; LEGAL.insuranceCap = T.cap;
+    LEGAL.insuranceRate.employee = T.employee; LEGAL.insuranceRate.employer = T.employer;
+    LEGAL.insuranceRate.pensioner = T.pensioner; LEGAL.insuranceRate.oldAge = T.oldAge;
+    LEGAL.insuranceRate.bonus = T.bonus; LEGAL.insuranceRate.sickness = T.sickness;
+}
+syncYear();
+window.bulkRecalc = function () { syncYear(); if (results.length) processAll(); };
+
 function insBase(wage) { return coreCalcDetail(wage, batchFlags.isPensioner).base; }
 function insTotal(wage) { return coreCalcDetail(wage, batchFlags.isPensioner).total; }
 
 function coreCalcDetail(wage, pensioner) {
     const insCap = Math.min(LEGAL.insuranceCap, Math.max(LEGAL.insuranceFloor, wage));
+    const rate = pensioner ? LEGAL.insuranceRate.pensioner : LEGAL.insuranceRate.employee;
     return {
         base: insCap,
-        total: pensioner ? insCap * 0.01 : insCap * 0.11
+        total: insCap * rate
     };
 }
 
