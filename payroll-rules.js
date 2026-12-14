@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  // Private-sector, full-month 2026 model. Law 7/2024, article 8.
+  // Private-sector, full-month model. Insurance figures per year in YEARS. Law 7/2024, article 8.
   function annualTax(income) {
     const taxable = Math.floor(Math.max(0, income) / 10) * 10;
     const rates = [0, .10, .15, .20, .225, .25, .275];
@@ -21,7 +21,10 @@
     const { tax, taxable } = annualTax((wage - insurance) * 12 - exemption);
     const gross = wage + nonTaxable, mTax = tax / 12;
     const martyrsFund = flags.isMartyrsFundExempt ? 0 : gross * legal.martyrsFundRate;
-    const insDetail = { base: insCap, oldAge: flags.isPensioner ? 0 : insCap * .09, bonus: flags.isPensioner ? 0 : insCap * .01, sickness: insCap * .01, total: insurance };
+    const oldAgeRate = legal.insuranceRate.oldAge != null ? legal.insuranceRate.oldAge : .09;
+    const bonusRate = legal.insuranceRate.bonus != null ? legal.insuranceRate.bonus : .01;
+    const sickRate = legal.insuranceRate.sickness != null ? legal.insuranceRate.sickness : .01;
+    const insDetail = { base: insCap, oldAge: flags.isPensioner ? 0 : insCap * oldAgeRate, bonus: flags.isPensioner ? 0 : insCap * bonusRate, sickness: insCap * sickRate, total: insurance };
     return { gross, wage, nonTaxable, insurance, insDetail, employerIns: insCap * legal.insuranceRate.employer, exemption, taxable, tax, mTax, martyrsFund, net: gross - insurance - mTax - martyrsFund, effRate: wage > insurance ? tax / ((wage - insurance) * 12) * 100 : 0 };
   }
   // Search each tax column separately: net pay drops when a lower band is withdrawn.
@@ -53,7 +56,13 @@
     if(!best) throw new Error('تعذر مطابقة الصافي بدقة؛ راجع المدخلات وفروض التسوية.');
     return best;
   }
-  const api={ annualTax, calculate, solve };
+  /* أرقام التأمينات لكل سنة — المصدر: قانون 148/2019 (م19) ولائحته (م53، م57)
+     ورسالة الهيئة القومية للتأمين الاجتماعي بتاريخ 29/11/2026 لأرقام 2027. */
+  const YEARS = {
+    2026: { floor: 2700, cap: 16700, employee: .11, employer: .1875, oldAge: .09, bonus: .01, sickness: .01, pensioner: .01 },
+    2027: { floor: 3200, cap: 19300, employee: .115, employer: .1925, oldAge: .095, bonus: .01, sickness: .01, pensioner: .01 }
+  };
+  const api={ annualTax, calculate, solve, YEARS };
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   else root.PayrollRules=api;
 })(typeof window!=='undefined'?window:globalThis);
